@@ -46,6 +46,12 @@ Data access lives in `src/lib/wishlist.ts`. Swapping to a DB / live collection l
 
 ## Deploy
 
-Cloudflare Pages -> https://wishlist.graysn.com. Build `pnpm build`, output `dist/`.
+Cloudflare Pages (legacy Pages flow, not Workers) -> https://wishlist.graysn.com. Push to `main` deploys; other branches get preview URLs.
+
+Dashboard settings (no wrangler / config file in repo):
+
+- Build command: `pnpm build`
+- Output directory: `dist`
+- Env: `NODE_VERSION=24`
 
 Not indexed: `<meta name="robots">` on every page + `X-Robots-Tag` header (`public/_headers`). No robots.txt disallow on purpose: crawlers must fetch pages to see noindex.
