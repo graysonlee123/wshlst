@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths } from "astro";
+import Wishlist from "../../components/Wishlist.astro";
+import Base from "../../layouts/Base.astro";
+import { assertNoOrphans, getOwners, type Owner } from "../../lib/wishlist";
+
+export const getStaticPaths = (async () => {
+  await assertNoOrphans();
+  const owners = await getOwners();
+  return owners.map((owner) => ({ params: { owner: owner.id }, props: { owner } }));
+}) satisfies GetStaticPaths;
+
+const { owner } = Astro.props as { owner: Owner };
+---
+
+<Base title={`${owner.data.name}'s wishlist`} description={owner.data.tagline}>
+  <Wishlist owner={owner} />
+</Base>

@@ -1,0 +1,41 @@
+---
+import { getItems, type Owner } from "../lib/wishlist";
+import ItemCard from "./ItemCard.astro";
+
+interface Props {
+  owner: Owner;
+}
+const { owner } = Astro.props;
+const items = await getItems(owner.id);
+const { name, tagline, notes, currency } = owner.data;
+---
+
+<header>
+  <h1>{name}'s wishlist</h1>
+  {tagline && <p class="tagline">{tagline}</p>}
+</header>
+{items.length ? (
+  <ul>
+    {items.map((item) => (
+      <ItemCard item={item} currency={currency} />
+    ))}
+  </ul>
+) : (
+  <p>Nothing here yet.</p>
+)}
+{notes && <footer>{notes}</footer>}
+
+<style>
+h1 {
+  margin: 0;
+}
+.tagline,
+footer {
+  color: var(--muted);
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+}
+</style>

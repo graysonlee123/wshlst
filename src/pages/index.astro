@@ -1,0 +1,27 @@
+---
+import Wishlist from "../components/Wishlist.astro";
+import Base from "../layouts/Base.astro";
+import { getOwners } from "../lib/wishlist";
+
+// Single tenant: show the only list at the root (also lives at /<owner>/).
+// Multi-tenant: show a directory.
+const owners = await getOwners();
+const solo = owners.length === 1 ? owners[0] : undefined;
+---
+
+{solo ? (
+  <Base title={`${solo.data.name}'s wishlist`} description={solo.data.tagline}>
+    <Wishlist owner={solo} />
+  </Base>
+) : (
+  <Base title="Wishlists">
+    <h1>Wishlists</h1>
+    <ul>
+      {owners.map((o) => (
+        <li>
+          <a href={`/${o.id}/`}>{o.data.name}</a>
+        </li>
+      ))}
+    </ul>
+  </Base>
+)}

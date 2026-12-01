@@ -1,0 +1,49 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "A living wishlist." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+    <meta name="description" content={description}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <title>{title}</title>
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  --muted: color-mix(in oklab, currentColor 60%, transparent);
+  --line: color-mix(in oklab, currentColor 15%, transparent);
+  --accent: oklch(0.65 0.15 250);
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+a {
+  color: var(--accent);
+}
+</style>
